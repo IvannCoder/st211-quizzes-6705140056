@@ -1,5 +1,7 @@
 
 import csv
+from pathlib import Path
+
 import pytest
 
 from validate import is_valid_login
@@ -8,9 +10,10 @@ from validate import is_valid_login
 def load_login_cases():
     cases = []
 
-    with open("logins.csv", encoding="utf-8") as f:
+    csv_path = Path(__file__).with_name("logins.csv")
+
+    with csv_path.open(encoding="utf-8") as f:
         for row in csv.DictReader(f):
-            # Convert the CSV string into a Boolean value
             expected = row["valid"] == "True"
 
             cases.append(

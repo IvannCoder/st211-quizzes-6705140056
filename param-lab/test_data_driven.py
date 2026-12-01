@@ -1,11 +1,15 @@
 
 import json
+from pathlib import Path
+
 import pytest
 
 
 def load_cases():
-    with open("test_cases.json", encoding="utf-8") as f:
-        data = json.load(f)  # Read the whole JSON file
+    json_path = Path(__file__).with_name("test_cases.json")
+
+    with json_path.open(encoding="utf-8") as f:
+        data = json.load(f)
 
     return [
         (case["input"], case["expected"])
